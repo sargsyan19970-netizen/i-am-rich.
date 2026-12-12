@@ -1,0 +1,63 @@
+import SwiftUI
+import StoreKit
+
+struct PurchaseView: View {
+    @EnvironmentObject private var purchaseManager: PurchaseManager
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+
+            VStack(spacing: 25) {
+                Spacer()
+
+                Text("I AM RICH")
+                    .font(.system(size: 30, weight: .bold))
+                    .tracking(5)
+                    .foregroundColor(.white)
+
+                Text("Make it official.")
+                    .font(.title2)
+                    .foregroundColor(.white)
+
+                if let product = purchaseManager.product {
+                    Text(product.displayPrice)
+                        .font(.system(size: 42))
+                        .foregroundColor(.white)
+
+                    Button {
+                        Task {
+                            await purchaseManager.buy()
+
+                            if purchaseManager.hasPurchased {
+                                dismiss()
+                            }
+                        }
+                    } label: {
+                        Text("BECOME RICH")
+                            .bold()
+                            .foregroundColor(.black)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(.white)
+                            .cornerRadius(12)
+                    }
+                } else {
+                    ProgressView()
+                        .tint(.white)
+                }
+
+                Button("Restore Purchases") {
+                    Task {
+                        await purchaseManager.restore()
+                    }
+                }
+                .foregroundColor(.gray)
+
+                Spacer()
+            }
+            .padding(30)
+        }
+    }
+}
