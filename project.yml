@@ -1,0 +1,23 @@
+name: IAmRich
+
+options:
+  bundleIdPrefix: com.iamrich
+  deploymentTarget:
+    iOS: "17.0"
+
+targets:
+  IAmRich:
+    type: application
+    platform: iOS
+
+    sources:
+      - path: .
+
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.iamrich.app
+        PRODUCT_NAME: I AM RICH
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: I AM RICH
