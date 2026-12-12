@@ -1,0 +1,47 @@
+import SwiftUI
+
+struct WelcomeView: View {
+    @EnvironmentObject private var purchaseManager: PurchaseManager
+    @State private var showPurchase = false
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+
+            VStack(spacing: 35) {
+                Spacer()
+
+                Text("I AM RICH")
+                    .font(.system(size: 34, weight: .bold))
+                    .tracking(6)
+                    .foregroundColor(.white)
+
+                Text("Are you really rich?")
+                    .font(.system(size: 25, weight: .medium))
+                    .foregroundColor(.white)
+
+                HStack(spacing: 15) {
+                    Button("YES") {
+                        showPurchase = true
+                    }
+
+                    Button("NO") {
+                        showPurchase = false
+                    }
+                }
+                .font(.system(size: 18, weight: .bold))
+                .foregroundColor(.white)
+
+                Spacer()
+
+                Text("A question worth $9.99.")
+                    .font(.footnote)
+                    .foregroundColor(.gray)
+            }
+            .padding()
+        }
+        .sheet(isPresented: $showPurchase) {
+            PurchaseView()
+        }
+    }
+}
