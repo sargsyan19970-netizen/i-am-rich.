@@ -1,0 +1,16 @@
+import SwiftUI
+
+struct RootView: View {
+    @EnvironmentObject private var purchaseManager: PurchaseManager
+
+    var body: some View {
+        Group {
+            if purchaseManager.hasPurchased {
+                RichView()
+            } else {
+                WelcomeView()
+            }
+        }
+        .preferredColorScheme(.dark)
+    }
+}
